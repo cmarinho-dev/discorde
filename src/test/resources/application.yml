@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:discorde;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+  flyway:
+    enabled: false
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+  data:
+    redis:
+      repositories:
+        enabled: false
+
+discorde:
+  jwt:
+    issuer: discorde-test
+    secret: test-secret-must-be-at-least-32-characters-long
+    ttl: PT5M
+  cors:
+    allowed-origin: http://localhost:3000
+  presence:
+    ttl: PT1M

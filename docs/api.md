@@ -20,6 +20,8 @@ O token de acesso é enviado em `Authorization: Bearer <token>`.
 | `POST` | `/servers` | Cria servidor |
 | `GET` | `/servers/{serverId}` | Detalha servidor e canais |
 | `POST` | `/servers/{serverId}/channels` | Cria canal de texto |
+| `POST` | `/servers/{serverId}/members` | Adiciona membro por e-mail |
+| `POST` | `/servers/{serverId}/presence/heartbeat` | Renova presença do usuário |
 
 ## Mensagens
 
@@ -51,6 +53,8 @@ Erros seguem RFC 9457. O consumidor deve se orientar por `status` e `type`, não
 - Endpoint STOMP: `/ws`
 - Assinatura de mensagens: `/topic/channels/{channelId}`
 - Publicação de presença: `/topic/servers/{serverId}/presence`
+
+O frame STOMP `CONNECT` deve incluir `Authorization: Bearer <token>`. Assinaturas também validam a participação do usuário no servidor.
 
 O MVP publica mensagens via HTTP e usa WebSocket para distribuição. O evento de mensagem é versionado:
 

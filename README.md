@@ -1,6 +1,29 @@
-# Discorde
+# Discorde API
 
-Plataforma de comunicação em comunidades inspirada nos principais fluxos do Discord: autenticação, servidores, canais, mensagens em tempo real e presença.
+Backend da plataforma Discorde, construído como monólito modular em Java 21 e Spring Boot.
+
+## Executar localmente
+
+Pré-requisitos: Java 21, Maven 3.9+ e Docker com Compose.
+
+```bash
+docker compose up -d
+mvn spring-boot:run
+```
+
+A API estará em `http://localhost:8080`; o health check fica em `/actuator/health`. Copie `.env.example` apenas se precisar substituir os padrões locais.
+
+## Verificação
+
+```bash
+mvn verify
+```
+
+Os endpoints estão descritos em [docs/api.md](docs/api.md). O primeiro fluxo recomendado é registrar um usuário, enviar o token Bearer, criar um servidor, criar ou selecionar um canal e publicar mensagens.
+
+---
+
+## Visão geral do repositório
 
 O repositório é organizado por branches para manter a documentação e as aplicações independentes:
 
