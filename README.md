@@ -46,6 +46,7 @@ Antes de contribuir, leia [docs/development.md](docs/development.md) e [CONTRIBU
 - [Arquitetura](docs/architecture.md)
 - [Contrato HTTP e eventos](docs/api.md)
 - [Desenvolvimento e entrega](docs/development.md)
+- [Observabilidade](docs/observability.md)
 - [Segurança](SECURITY.md)
 - [Contribuição](CONTRIBUTING.md)
 
