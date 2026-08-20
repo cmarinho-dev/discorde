@@ -1,6 +1,30 @@
-# Discorde
+# Discorde Web
 
-Plataforma de comunicação em comunidades inspirada nos principais fluxos do Discord: autenticação, servidores, canais, mensagens em tempo real e presença.
+Interface web da plataforma Discorde, construída com Next.js, React e TypeScript.
+
+## Executar localmente
+
+Pré-requisitos: Node.js 22+ e a API da branch `backend` em execução.
+
+```bash
+cp .env.example .env.local
+npm install
+npm run dev
+```
+
+Abra `http://localhost:3000`. Para validar antes de enviar mudanças:
+
+```bash
+npm run typecheck
+npm test
+npm run build
+```
+
+A aplicação implementa cadastro/login, servidores, canais, membros, histórico e envio de mensagens, atualizações via STOMP/WebSocket, presença e layout responsivo.
+
+---
+
+## Visão geral do repositório
 
 O repositório é organizado por branches para manter a documentação e as aplicações independentes:
 
