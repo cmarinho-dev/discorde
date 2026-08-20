@@ -10,6 +10,7 @@ import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
 
 import dev.discorde.server.ServerService;
+import dev.discorde.observability.DiscordeMetrics;
 
 @Service
 public class PresenceService {
@@ -18,13 +19,16 @@ public class PresenceService {
     private final ServerService servers;
     private final SimpMessagingTemplate messaging;
     private final Duration ttl;
+    private final DiscordeMetrics metrics;
 
     public PresenceService(StringRedisTemplate redis, ServerService servers,
-            SimpMessagingTemplate messaging, @Value("${discorde.presence.ttl}") Duration ttl) {
+            SimpMessagingTemplate messaging, @Value("${discorde.presence.ttl}") Duration ttl,
+            DiscordeMetrics metrics) {
         this.redis = redis;
         this.servers = servers;
         this.messaging = messaging;
         this.ttl = ttl;
+        this.metrics = metrics;
     }
 
     public PresenceView heartbeat(UUID serverId, UUID userId) {
@@ -34,6 +38,7 @@ public class PresenceService {
         var presence = new PresenceView(userId, "online", now);
         messaging.convertAndSend("/topic/servers/" + serverId + "/presence",
                 new PresenceEvent("presence.updated", 1, now, presence));
+        metrics.presenceHeartbeat();
         return presence;
     }
 

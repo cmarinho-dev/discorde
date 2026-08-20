@@ -19,4 +19,6 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: maven
+      - run: docker compose config --quiet
+      - run: jq empty observability/grafana/dashboards/discorde-overview.json
       - run: mvn --batch-mode verify

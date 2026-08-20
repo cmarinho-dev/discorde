@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import dev.discorde.channel.ChannelRepository;
 import dev.discorde.common.NotFoundException;
+import dev.discorde.observability.DiscordeMetrics;
 import dev.discorde.server.ServerService;
 import dev.discorde.user.UserRepository;
 
@@ -22,14 +23,17 @@ public class MessageService {
     private final UserRepository users;
     private final ServerService serverService;
     private final SimpMessagingTemplate messaging;
+    private final DiscordeMetrics metrics;
 
     public MessageService(MessageRepository messages, ChannelRepository channels,
-            UserRepository users, ServerService serverService, SimpMessagingTemplate messaging) {
+            UserRepository users, ServerService serverService, SimpMessagingTemplate messaging,
+            DiscordeMetrics metrics) {
         this.messages = messages;
         this.channels = channels;
         this.users = users;
         this.serverService = serverService;
         this.messaging = messaging;
+        this.metrics = metrics;
     }
 
     @Transactional(readOnly = true)
@@ -50,6 +54,7 @@ public class MessageService {
         var view = view(saved);
         messaging.convertAndSend("/topic/channels/" + channelId,
                 new MessageEvent("message.created", 1, Instant.now(), view));
+        metrics.messagePublished();
         return view;
     }
 

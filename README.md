@@ -13,6 +13,17 @@ mvn spring-boot:run
 
 A API estará em `http://localhost:8080`; o health check fica em `/actuator/health`. Copie `.env.example` apenas se precisar substituir os padrões locais.
 
+## Observabilidade local
+
+Com a API em execução, o Compose provisiona automaticamente:
+
+- métricas Spring/Prometheus em `http://localhost:8080/actuator/prometheus`;
+- Prometheus em `http://localhost:9090`;
+- Grafana em `http://localhost:3001`, com usuário e senha locais `admin`;
+- dashboard **Discorde — Visão geral**, disponível na pasta `Discorde`.
+
+O painel acompanha disponibilidade, tráfego, erros, latência p95, atividade de mensagens/presença e heap da JVM. Consulte [docs/observability.md](docs/observability.md) antes de publicar esses serviços em outro ambiente.
+
 ## Verificação
 
 ```bash
@@ -50,7 +61,7 @@ Chamadas de voz e vídeo, bots, anexos e moderação avançada estão fora do pr
 - Backend: Java 21, Spring Boot, Spring Security, Spring Data JPA, PostgreSQL, Redis, Flyway e WebSocket/STOMP.
 - Frontend: Next.js, React, TypeScript, Tailwind CSS, TanStack Query e Zustand.
 - Qualidade: Maven, ESLint, testes automatizados, Conventional Commits e CI.
-- Operação: Docker Compose, Actuator, logs estruturados e configuração por ambiente.
+- Operação: Docker Compose, Actuator, Prometheus, Grafana, logs estruturados e configuração por ambiente.
 
 ## Começando
 
