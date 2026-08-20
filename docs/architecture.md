@@ -10,6 +10,8 @@ flowchart LR
     Browser <-->|WebSocket / STOMP| API
     API --> DB[(PostgreSQL)]
     API --> Cache[(Redis)]
+    Prometheus -->|scrape| API
+    Grafana --> Prometheus
 ```
 
 ## Backend
@@ -65,3 +67,5 @@ Mudanças estruturais relevantes devem receber um ADR em `docs/adr/`, contendo c
 ## Observabilidade
 
 Cada requisição recebe um identificador de correlação. Actuator expõe apenas endpoints operacionais necessários. Métricas mínimas: latência HTTP, taxa de erros, conexões WebSocket, mensagens publicadas e saturação do pool de banco.
+
+Prometheus coleta as métricas do Actuator e Grafana apresenta os painéis operacionais. Configuração, métricas e alertas estão detalhados em [observability.md](observability.md).
